@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+
+if ! command -v npx >/dev/null 2>&1; then
+  echo "npx is required but was not found" >&2
+  exit 1
+fi
+
+npx cypress run --spec cypress/e2e/spec.cy.js

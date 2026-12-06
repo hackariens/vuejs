@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+
+if ! command -v task >/dev/null 2>&1; then
+  echo "task is required but was not found" >&2
+  exit 1
+fi
+
+task lint:all
