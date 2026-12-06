@@ -98,8 +98,7 @@ tasks:
     desc: "Crée une nouvelle application vuejs dans le dossier apps"
     silent: true
     cmds:
-    - '[ ! -d apps ] && npx --yes create-vue apps --default || echo "Le dossier apps existe déjà, création ignorée."'
-
+    - '[ ! -f apps/vite.config.ts ] && [ ! -f apps/vite.config.js ] && npx --yes create-vue apps --default --force || echo "L application apps existe deja, creation ignoree."'
   update:viteconfig:
     silent: true
     desc: "Met à jour vite.config.js pour ajouter server.allowedHosts"
@@ -108,15 +107,15 @@ tasks:
       # Ajouter la configuration server.allowedHosts dans vite.config.js
       node -e "
       const fs = require('fs');
-      const path = 'apps/vite.config.js';
+      const path = fs.existsSync('apps/vite.config.ts') ? 'apps/vite.config.ts' : 'apps/vite.config.js';
       let content = fs.readFileSync(path, 'utf8');
       const serverName = '{{.SERVERNAME}}';
 
       if (!content.includes('server:')) {
         // Si server n'existe pas, l'ajouter complètement
         content = content.replace(
-          /(\s*}\)\s*$)/,
-          ',\n  server: {\n    host: true,\n    allowedHosts: [\"' + serverName + '\"]\n  }\n})'
+          /}\s*\)\s*$/,
+          '\n  server: {\n    host: true,\n    allowedHosts: [\"' + serverName + '\"]\n  }\n})'
         );
         console.log('Configuration server ajoutée avec allowedHosts: ' + serverName);
       } else if (!content.includes('allowedHosts:')) {
