@@ -24,7 +24,7 @@ Template repo for Vue.js projects: orchestrates a Docker Swarm deploy of a
   `server.allowedHosts: [SERVERNAME]`. Run after `create:apps`.
 - `task exec` — full flow: pull images, create apps, update viteconfig,
   deploy stack, wait, list.
-- `task bash` — shell into the `www` container.
+- `task shell` — shell into the `www` container.
 - `task hooks:install` — point Git at the versioned `.githooks/`
   (pre-commit lint, commit-msg conventional, pre-push Cypress).
 - Cypress: `npx cypress run` (or `open`). Reads `.env` via
