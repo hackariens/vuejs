@@ -49,7 +49,7 @@ task create:apps
 ## Launch
 
 ``` sh
-task vuejs:exec
+task exec
 ```
 
 ## Author
