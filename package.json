@@ -23,6 +23,6 @@
     "cypress": "16.1.*",
     "dotenv": "17.4.*",
     "jscpd": "5.3.*",
-    "release-it": "21.1.*"
+    "release-it": "21.2.*"
   }
 }
